@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HabitFlow - Habit Tracker</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f5f2ff;
+    color: #292344;
+    min-height: 100vh;
+    padding: 25px 15px;
+    transition: 0.3s;
+}
+
+body.dark {
+    background: #171526;
+    color: white;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #7955df;
+}
+
+.logo span {
+    color: #292344;
+}
+
+.dark .logo span {
+    color: white;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.theme {
+    background: #e9e2ff;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.hero {
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    color: #88819e;
+}
+
+.dark .hero p {
+    color: #bbb4d3;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #34216a0c;
+}
+
+.dark .stat-card,
+.dark .main-card {
+    background: #242137;
+}
+
+.stat-card p {
+    color: #88819e;
+}
+
+.stat-card h2 {
+    color: #7955df;
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+.main-card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #34216a0c;
+}
+
+.section-title {
+    margin-bottom: 20px;
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.add-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #ded8f0;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    background: transparent;
+    color: inherit;
+}
+
+.add-form input:focus {
+    border-color: #7955df;
+}
+
+.add-btn {
+    background: #7955df;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.habit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.habit {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    border: 1px solid #eeeaf7;
+    border-radius: 14px;
+}
+
+.dark .habit {
+    border-color: #3b3652;
+}
+
+.habit input {
+    width: 20px;
+    height: 20px;
+    accent-color: #7955df;
+}
+
+.habit-name {
+    flex: 1;
+    font-weight: 600;
+}
+
+.completed .habit-name {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.delete-btn {
+    background: #ffe8ed;
+    color: #e34c70;
+    padding: 9px 12px;
+    border-radius: 9px;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px 10px;
+    color: #999;
+}
+
+.progress-area {
+    margin-top: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #eeeaf7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #9a78f2, #6542cf);
+    transition: 0.4s;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #999;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .add-form {
+        flex-direction: column;
+    }
+
+    .add-btn {
+        padding: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">Habit<span>Flow.</span></div>
+    <button class="theme" onclick="toggleTheme()" id="themeBtn">🌙</button>
+</header>
+
+<section class="hero">
+    <h1>Build Better Habits ✨</h1>
+    <p>Small steps every day lead to big changes.</p>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <p>Total Habits</p>
+        <h2 id="total">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Completed Today</p>
+        <h2 id="completed">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Daily Progress</p>
+        <h2 id="percentage">0%</h2>
+    </div>
+</section>
+
+<section class="main-card">
+
+    <div class="section-title">
+        <h2>My Daily Habits 🌸</h2>
+    </div>
+
+    <form class="add-form" id="habitForm">
+        <input
+            type="text"
+            id="habitInput"
+            placeholder="Enter a new habit..."
+            maxlength="50"
+            required
+        >
+        <button type="submit" class="add-btn">+ Add Habit</button>
+    </form>
+
+    <div class="habit-list" id="habitList"></div>
+
+    <div class="progress-area">
+        <div class="progress-info">
+            <strong>Today's Progress</strong>
+            <span id="progressText">0%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    Made with 💜 | HabitFlow © 2026
+</footer>
+
+</div>
+
+<script>
+let habits = JSON.parse(localStorage.getItem("habits")) || [];
+
+const today = new Date().toLocaleDateString();
+
+function saveHabits() {
+    localStorage.setItem("habits", JSON.stringify(habits));
+}
+
+function renderHabits() {
+    const list = document.getElementById("habitList");
+    list.innerHTML = "";
+
+    habits.forEach((habit, index) => {
+        const isDone = habit.completedDate === today;
+
+        const div = document.createElement("div");
+        div.className = "habit" + (isDone ? " completed" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = isDone;
+
+        checkbox.addEventListener("change", () => {
+            habit.completedDate = checkbox.checked ? today : "";
+            saveHabits();
+            renderHabits();
+        });
+
+        const name = document.createElement("span");
+        name.className = "habit-name";
+        name.textContent = habit.name;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.addEventListener("click", () => {
+            habits.splice(index, 1);
+            saveHabits();
+            renderHabits();
+        });
+
+        div.appendChild(checkbox);
+        div.appendChild(name);
+        div.appendChild(deleteBtn);
+
+        list.appendChild(div);
+    });
+
+    if (habits.length === 0) {
+        list.innerHTML =
+            '<div class="empty">🌱 No habits yet! Add your first habit.</div>';
+    }
+
+    updateStats();
+}
+
+function addHabit(event) {
+    event.preventDefault();
+
+    const input = document.getElementById("habitInput");
+    const name = input.value.trim();
+
+    if (!name) return;
+
+    habits.push({
+        name: name,
+        completedDate: ""
+    });
+
+    saveHabits();
+    input.value = "";
+    renderHabits();
+}
+
+function updateStats() {
+    const total = habits.length;
+
+    const completed = habits.filter(
+        habit => habit.completedDate === today
+    ).length;
+
+    const percent = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("completed").textContent = completed;
+    document.getElementById("percentage").textContent = percent + "%";
+    document.getElementById("progressText").textContent = percent + "%";
+    document.getElementById("progressFill").style.width = percent + "%";
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    const dark = document.body.classList.contains("dark");
+
+    document.getElementById("themeBtn").textContent =
+        dark ? "☀️" : "🌙";
+
+    localStorage.setItem("darkMode", dark);
+}
+
+if (localStorage.getItem("darkMode") === "true") {
+    document.body.classList.add("dark");
+    document.getElementById("themeBtn").textContent = "☀️";
+}
+
+document.getElementById("habitForm")
+    .addEventListener("submit", addHabit);
+
+renderHabits();
+</script>
+
+</body>
+</html>
